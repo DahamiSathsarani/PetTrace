@@ -7,6 +7,8 @@ A web app that helps people find lost pets. Owners post details and a photo of a
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=flat-square&logo=javascript&logoColor=white)
 
+![Home page with pet categories and approved posts](docs/images/home.jpg)
+
 ## Features
 
 - Register, sign in, and edit or delete a profile
@@ -14,6 +16,18 @@ A web app that helps people find lost pets. Owners post details and a photo of a
 - Browse approved posts by category
 - Admin dashboard to review and approve new posts
 - Passwords stored as hashes
+
+## Screenshots
+
+The accounts and posts are sample data.
+
+**Admin dashboard: posts waiting for approval**
+
+![Admin dashboard with an Approve button on a post](docs/images/admin-dashboard.jpg)
+
+**Signed-in view**
+
+![Approved posts with the Add Poster button](docs/images/user-dashboard.jpg)
 
 ## Run it
 
@@ -25,11 +39,16 @@ You need PHP, MySQL and a local server such as WampServer or XAMPP.
    git clone https://github.com/DahamiSathsarani/PetTrace.git
    ```
 
-2. Create a MySQL database called `pettrace` with the tables below. The repository doesn't include a database script.
+2. Import [`docs/schema.sql`](docs/schema.sql) into MySQL. It creates the `pettrace` database, its tables and four starter categories:
+
+   ```bash
+   mysql -u root < docs/schema.sql
+   ```
+
 3. Check the connection settings in `application/config/database.php`.
 4. Open http://localhost/PetTrace/
 
-If you use a different folder name, change `base_url` in `application/config/config.php`.
+Keep the folder name `PetTrace`: several pages link to `http://localhost/PetTrace/` directly.
 
 ### Tables
 
@@ -41,6 +60,11 @@ If you use a different folder name, change `base_url` in `application/config/con
 | `poster` | `poster_id`, `user_id`, `pet_name`, `category_id`, `breed`, `color`, `lost_date`, `description`, `img_url`, `status`, `timestamp` |
 
 New accounts get role `2` (user). To make an admin, set `role_id` to `1` for that user in both `users` and `user_roles_mapping`.
+
+## Known limitations
+
+- This is a learning project for local use. Admin pages and actions are not protected on the server, so don't put it online as it is.
+- The site address is written into several pages, so another host or folder name needs changes there.
 
 ## Built with
 
